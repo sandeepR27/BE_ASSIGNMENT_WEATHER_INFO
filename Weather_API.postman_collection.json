@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Weather Information API",
+    "description": "Collection for testing the Weather Information API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the API is running"
+      },
+      "response": []
+    },
+    {
+      "name": "API Information",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/info",
+          "host": ["{{base_url}}"],
+          "path": ["api", "info"]
+        },
+        "description": "Get API information and available endpoints"
+      },
+      "response": []
+    },
+    {
+      "name": "Root Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Get basic API information"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Valid Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?pincode=411014&date=2020-10-15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "pincode",
+              "value": "411014",
+              "description": "6-digit pincode"
+            },
+            {
+              "key": "date",
+              "value": "2020-10-15",
+              "description": "Date in YYYY-MM-DD format"
+            }
+          ]
+        },
+        "description": "Get weather information for a valid pincode and date"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Missing Pincode",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?date=2020-10-15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "date",
+              "value": "2020-10-15"
+            }
+          ]
+        },
+        "description": "Test error handling when pincode is missing"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Missing Date",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?pincode=411014",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "pincode",
+              "value": "411014"
+            }
+          ]
+        },
+        "description": "Test error handling when date is missing"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Invalid Pincode",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?pincode=41101&date=2020-10-15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "pincode",
+              "value": "41101",
+              "description": "Invalid 5-digit pincode"
+            },
+            {
+              "key": "date",
+              "value": "2020-10-15"
+            }
+          ]
+        },
+        "description": "Test validation for invalid pincode format"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Invalid Date",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?pincode=411014&date=2020/10/15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "pincode",
+              "value": "411014"
+            },
+            {
+              "key": "date",
+              "value": "2020/10/15",
+              "description": "Invalid date format"
+            }
+          ]
+        },
+        "description": "Test validation for invalid date format"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Future Date",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?pincode=411014&date=2025-10-15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "pincode",
+              "value": "411014"
+            },
+            {
+              "key": "date",
+              "value": "2025-10-15",
+              "description": "Future date"
+            }
+          ]
+        },
+        "description": "Test validation for future dates"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Non-existent Pincode",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/weather?pincode=999999&date=2020-10-15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "weather"],
+          "query": [
+            {
+              "key": "pincode",
+              "value": "999999",
+              "description": "Non-existent pincode"
+            },
+            {
+              "key": "date",
+              "value": "2020-10-15"
+            }
+          ]
+        },
+        "description": "Test error handling for non-existent pincode"
+      },
+      "response": []
+    }
+  ]
+}
